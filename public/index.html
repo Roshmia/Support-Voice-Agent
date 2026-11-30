@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saathi Voice Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1><span>Saathi</span> · BharatBazaar voice care</h1>
+  <span class="sub">Gemini Live native audio · Hinglish / Tanglish / Indic</span>
+  <span id="status" class="pill">idle</span>
+  <a href="supervisor.html" target="_blank">Open supervisor console ↗</a>
+</header>
+<main>
+  <section class="stack">
+    <div class="card">
+      <div class="row">
+        <button id="callBtn">📞 Start call</button>
+        <button id="endBtn" class="danger" disabled>End</button>
+        <div class="meter" title="mic level"><div id="mic"></div></div>
+        <span id="speaking" class="pill">—</span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label>Background noise (sent to the model):</label>
+        <select id="noiseType">
+          <option value="street">Street / traffic</option>
+          <option value="crowd">Crowded market</option>
+          <option value="white">Fan / hiss</option>
+        </select>
+        <input id="noise" type="range" min="0" max="100" value="0" />
+        <span id="noiseVal" class="hint">0%</span>
+      </div>
+      <p class="hint">Use headphones for clean barge-in. Try: "Mera cooker toota hua aaya, order BB1042" · "Enga order BB2210 eppo varum?" · interrupt the agent mid-sentence.</p>
+    </div>
+    <div class="card">
+      <div id="banners"></div>
+      <h2>Live conversation</h2>
+      <div id="transcript" class="transcript"></div>
+      <form id="textForm" class="row" style="margin-top:10px">
+        <input id="textIn" type="text" placeholder="(optional) type instead of speaking" style="flex:1" />
+        <button class="ghost">Send</button>
+      </form>
+    </div>
+  </section>
+  <section class="stack">
+    <div class="card">
+      <h2>Response latency (end of your speech → first agent audio)</h2>
+      <div class="row">
+        <div class="latency"><span id="latLast">—</span><small> ms last</small></div>
+        <div class="latency"><span id="latAvg">—</span><small> ms avg</small></div>
+        <span id="interrupts" class="pill info">interruptions: 0</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Understanding (live)</h2>
+      <div class="chips" id="understanding"><span class="pill">waiting for first turn…</span></div>
+      <p class="hint" id="tip"></p>
+    </div>
+    <div class="card">
+      <h2>Knowledge & backend actions</h2>
+      <div id="tools" class="scroll"><p class="hint">Tool calls (grounding + real actions) appear here.</p></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

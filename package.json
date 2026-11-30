@@ -1,0 +1,19 @@
+{
+  "name": "saathi-voice-agent",
+  "version": "1.0.0",
+  "description": "Saathi - real-time vernacular voice agent for customer support on Gemini Live API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@google/genai": "^1.20.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

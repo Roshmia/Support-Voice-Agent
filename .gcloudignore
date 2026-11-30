@@ -1,0 +1,8 @@
+# Never upload secrets or local state to Cloud Build
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+.git/
+*.log

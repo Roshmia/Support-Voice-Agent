@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Saathi Supervisor Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1><span>Saathi</span> · Supervisor console</h1>
+  <span class="sub">Human-in-the-loop approvals, live takeover, insights & unit economics</span>
+  <button class="ghost" id="resetBtn" style="margin-left:auto">Reset demo data</button>
+</header>
+<main>
+  <section class="stack">
+    <div class="card"><h2>Needs your decision</h2><div id="approvals"><p class="hint">No pending approvals.</p></div></div>
+    <div class="card"><h2>Live calls</h2><div id="calls"><p class="hint">No active calls.</p></div></div>
+  </section>
+  <section class="stack">
+    <div class="card"><h2>Impact & unit economics</h2><div class="kpis" id="kpis"></div><p class="hint" id="econ"></p></div>
+    <div class="card"><h2>Customer insights (auto-extracted)</h2><div id="insights"></div></div>
+    <div class="card"><h2>Backend action ledger</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Action</th><th>Ref</th><th>Order</th><th>Detail</th></tr></thead><tbody id="ledger"></tbody></table></div></div>
+  </section>
+</main>
+<script src="supervisor.js"></script>
+</body>
+</html>
